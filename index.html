@@ -113,19 +113,10 @@ async function memberLogin() {
 
       if (error) throw error;
     }
-const { data: userData, error: userError } =
-  await supabaseClient.auth.getUser();
-
-if (userError) throw userError;
-
-message.textContent =
-  '현재 계정 ID: ' + userData.user.id;
-
-return;
-    const { data, error } = await supabaseClient.rpc(
-      'claim_member',
-      { p_login_code: code }
-    );
+const { data, error } = await supabaseClient.rpc(
+    'claim_member',
+    { p_login_code: code }
+);
 
     if (error) throw error;
 
