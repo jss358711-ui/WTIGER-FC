@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808"><title>WINTIGER FC</title>
-<style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080808;color:#f4d27a;font-family:Arial,'Noto Sans KR',sans-serif}.hero{width:100%;height:auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#080808}.hero img{display:block;width:100%;height:auto;object-fit:contain}.below{max-width:1000px;margin:auto;padding:10px 20px 70px}.below h1{margin:0 0 12px;text-align:center;letter-spacing:.18em}.nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.nav a{color:#f4d27a;text-decoration:none;border:1px solid #8e6b24;border-radius:5px;padding:12px 18px}.note{text-align:center;color:#aaa;margin-top:28px;font-size:14px}
 .nav a.active {
     background: #ff8c00;
@@ -38,6 +39,25 @@
   </div>
 </section>  
 </main>
+    <section id="loginPage" class="page" style="display:none;">
+  <div class="match-card">
+    <h2>WINTIGER FC 로그인</h2>
+    <p>회원 인증코드를 입력해 주세요.</p>
+
+    <input
+      id="memberCode"
+      type="text"
+      placeholder="개인 인증코드"
+      autocomplete="off"
+    >
+
+    <button onclick="memberLogin()">
+      로그인
+    </button>
+
+    <p id="loginMessage"></p>
+  </div>
+    </section>
 <script>
 function showPage(page, button) {
     document.querySelectorAll('.page').forEach(function(item) {
@@ -58,4 +78,59 @@ function showPage(page, button) {
         button.classList.add('active');
     }
 }
+
+
+    
+const SUPABASE_URL = 'https://fykayuczvxrnaswpiekl.supabase.co/rest/v1/';
+const SUPABASE_KEY = 'sb_publishable_1Flrf1t3JZDv4lsK7jvedQ_tvNkZ2jG';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function memberLogin() {
+  const code = document.getElementById('memberCode').value.trim();
+  const message = document.getElementById('loginMessage');
+
+  if (!code) {
+    message.textContent = '인증코드를 입력해주세요.';
+    return;
+  }
+
+  message.textContent = '로그인 중입니다...';
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await supabaseClient.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      const { error } =
+        await supabaseClient.auth.signInAnonymously();
+
+      if (error) throw error;
+    }
+
+    const { data, error } = await supabaseClient.rpc(
+      'claim_member',
+      { p_login_code: code }
+    );
+
+    if (error) throw error;
+
+    if (!data) {
+      throw new Error('회원 인증에 실패했습니다.');
+    }
+
+    message.textContent = '로그인 성공!';
+
+    showPage('home');
+
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
 </script>
