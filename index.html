@@ -59,24 +59,3 @@ function showPage(page, button) {
     }
 }
 </script>
-function showPage(page, button) {
-    document.querySelectorAll('.page').forEach(function(item) {
-        item.style.display = 'none';
-    });
-
-    const selected = document.getElementById('page-' + page);
-
-    if (selected) {
-        selected.style.display = 'block';
-    }
-
-    document.querySelectorAll('.nav a').forEach(function(item) {
-        item.classList.remove('active');
-    });
-
-    if (button) {
-        button.classList.add('active');
-    }
-
-    window.scrollTo(0, 0);
-}
