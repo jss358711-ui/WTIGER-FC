@@ -39,18 +39,24 @@
 </section>  
 </main>
 <script>
-function showPage(page) {
-  document.querySelectorAll('.page').forEach(function(item) {
-    item.style.display = 'none';
-  });
+function showPage(page, button) {
+    document.querySelectorAll('.page').forEach(function(item) {
+        item.style.display = 'none';
+    });
 
-  const selected = document.getElementById('page-' + page);
+    const selected = document.getElementById('page-' + page);
 
-  if (selected) {
-    selected.style.display = 'block';
-  }
+    if (selected) {
+        selected.style.display = 'block';
+    }
 
-  window.scrollTo(0, 0);
+    document.querySelectorAll('.nav a').forEach(function(item) {
+        item.classList.remove('active');
+    });
+
+    if (button) {
+        button.classList.add('active');
+    }
+
+    window.scrollTo(0, 0);
 }
-</script>
-</body></html>
