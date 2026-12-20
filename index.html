@@ -7,10 +7,16 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080808;color:#f4d27a;font-family:Arial,'Noto Sans KR',sans-serif}.hero{width:100%;height:auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#080808}.hero img{display:block;width:100%;height:auto;object-fit:contain}.below{max-width:1000px;margin:auto;padding:10px 20px 70px}.below h1{margin:0 0 12px;text-align:center;letter-spacing:.18em}.nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.nav a{color:#f4d27a;text-decoration:none;border:1px solid #8e6b24;border-radius:5px;padding:12px 18px}.note{text-align:center;color:#aaa;margin-top:28px;font-size:14px}
 </style></head><body>
 <header class="hero"><img src="wintiger-original.png" alt="WINTIGER FC 오리지널 블랙 골드 호랑이 엠블럼 배너"></header>
-<main class="below"><h1>WINTIGER FC</h1><nav class="nav"><a href="#schedule">경기 일정</a><a href="#members">팀원</a><a href="#dues">회비 관리</a><a href="#records">팀 기록</a><a href="#board">공지사항</a></nav>
-<p class="note">WINTIGER FOOTBALL CLUB</p>
-
-<section id="schedule">
+<main class="below"><h1>WINTIGER FC</h1><nav class="nav">
+  <a href="#" onclick="showPage('home')">HOME</a>
+  <a href="#" onclick="showPage('schedule')">경기 일정</a>
+  <a href="#" onclick="showPage('members')">팀원</a>
+  <a href="#" onclick="showPage('dues')">회비 관리</a>
+  <a href="#" onclick="showPage('records')">팀 기록</a>
+  <a href="#" onclick="showPage('board')">공지사항</a>
+</nav>
+<p class="note">WINTIGER FOOTBALL 
+  <section class="page" id="page-schedule" style="display:none">
   <h2>경기 일정</h2>
   <div class="match-card">
     <p class="match-label">NEXT MATCH</p>
@@ -18,7 +24,7 @@
     <p>새로운 경기 일정을 기다리고 있습니다.</p>
   </div>
 </section>
-<section id="members">
+<section class="page" id="page-members" style="display:none">
   <h2>팀원</h2>
   <div class="match-card">
     <h3>WINTIGER FC MEMBERS</h3>
@@ -26,4 +32,19 @@
   </div>
 </section>  
 </main>
+<script>
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(function(item) {
+    item.style.display = 'none';
+  });
+
+  const selected = document.getElementById('page-' + page);
+
+  if (selected) {
+    selected.style.display = 'block';
+  }
+
+  window.scrollTo(0, 0);
+}
+</script>
 </body></html>
