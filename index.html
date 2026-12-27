@@ -131,7 +131,13 @@
       <option value="admin">관리자</option>
     </select>
     <button onclick="createMember()">회원 등록</button>
-    <p id="adminMessage"></p>
+<p id="adminMessage"></p>
+
+<hr>
+<h3>등록된 회원 목록</h3>
+<div id="adminMemberList">
+    회원 목록을 불러오는 중...
+</div>
   </div>
 </section>
 </main>
@@ -158,8 +164,6 @@ if (page === 'members') {
         button.classList.add('active');
     }
 }
-
-alert('자바스크립트 정상 실행');
 
 const SUPABASE_URL = 'https://fykayuczvxrnaswpiekl.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_1Flrf1t3JZDv4lsK7jvedQ_tvNkZ2jG';
@@ -258,6 +262,7 @@ await loadMembers();
     message.textContent = '등록 실패: ' + error.message;
   }
 }
+    
 async function loadMembers() {
     const list = document.getElementById('memberList');
     list.textContent = '팀원 목록을 불러오는 중...';
