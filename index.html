@@ -296,6 +296,8 @@ await loadMembers();
     
 
 async function loadMembers() {
+
+async function loadMembers() {
     const list = document.getElementById('memberList');
     list.textContent = '팀원 목록을 불러오는 중...';
 
@@ -316,6 +318,10 @@ async function loadMembers() {
     const grid = document.createElement('div');
     grid.className = 'member-grid';
 
+    const detail = document.createElement('div');
+    detail.className = 'member-detail';
+    detail.id = 'memberDetail';
+
     data.forEach(member => {
         const item = document.createElement('div');
         item.className = 'member-card';
@@ -335,30 +341,46 @@ async function loadMembers() {
         jersey.appendChild(number);
         item.appendChild(jersey);
 
-        const phone = document.createElement('p');
-        phone.textContent = '연락처: ' + (member.phone || '미등록');
-        phone.style.display = 'none';
-        item.appendChild(phone);
-
         item.onclick = function() {
-            const wasActive = item.classList.contains('active');
+            grid.style.display = 'none';
+            detail.style.display = 'block';
+            detail.innerHTML = '';
 
-            grid.querySelectorAll('.member-card').forEach(card => {
-                card.classList.remove('active');
-                const p = card.querySelector('p');
-                if (p) p.style.display = 'none';
-            });
+            const bigJersey = document.createElement('div');
+            bigJersey.className = 'jersey-back';
 
-            if (!wasActive) {
-                item.classList.add('active');
-                phone.style.display = 'block';
-            }
+            const bigName = document.createElement('div');
+            bigName.className = 'jersey-name';
+            bigName.textContent = member.name;
+
+            const bigNumber = document.createElement('div');
+            bigNumber.className = 'jersey-number';
+            bigNumber.textContent = member.jersey_number ?? '-';
+
+            bigJersey.appendChild(bigName);
+            bigJersey.appendChild(bigNumber);
+
+            const phone = document.createElement('p');
+            phone.textContent = '연락처: ' + (member.phone || '미등록');
+
+            const back = document.createElement('button');
+            back.className = 'member-back-button';
+            back.textContent = '← 선수 목록으로';
+            back.onclick = function() {
+                detail.style.display = 'none';
+                grid.style.display = 'grid';
+            };
+
+            detail.appendChild(bigJersey);
+            detail.appendChild(phone);
+            detail.appendChild(back);
         };
 
         grid.appendChild(item);
     });
 
     list.appendChild(grid);
+    list.appendChild(detail);
 }
 
 
