@@ -156,6 +156,9 @@ function showPage(page, button) {
 if (page === 'members') {
     loadMembers();
 }
+if (page === 'admin') {
+    loadAdminMembers();
+}
     document.querySelectorAll('.nav a').forEach(function(item) {
         item.classList.remove('active');
     });
@@ -262,7 +265,44 @@ await loadMembers();
     message.textContent = '등록 실패: ' + error.message;
   }
 }
+
     
+async function loadAdminMembers() {
+    const list = document.getElementById('adminMemberList');
+    list.textContent = '회원 목록을 불러오는 중...';
+
+    const { data, error } = await supabaseClient.rpc('admin_list_members');
+
+    if (error) {
+        list.textContent = '조회 실패: ' + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        list.textContent = '등록된 회원이 없습니다.';
+        return;
+    }
+
+    list.innerHTML = '';
+
+    data.forEach(member => {
+        const item = document.createElement('div');
+        item.className = 'match-card';
+
+        const name = document.createElement('strong');
+        name.textContent = member.name;
+
+        const info = document.createElement('p');
+        info.textContent =
+            '등번호: ' + (member.jersey_number ?? '-') +
+            ' / 연락처: ' + (member.phone || '미등록');
+
+        item.appendChild(name);
+        item.appendChild(info);
+        list.appendChild(item);
+    });
+}
+
 async function loadMembers() {
     const list = document.getElementById('memberList');
     list.textContent = '팀원 목록을 불러오는 중...';
