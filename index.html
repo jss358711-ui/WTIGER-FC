@@ -404,7 +404,8 @@ async function loadAdminMembers() {
                 statusCell.textContent = '저장 실패';
                 alert('회원 수정 실패: ' + error.message);
                 return;
-
+}
+            
 async function loadAdminMembers() {
     const list = document.getElementById('adminMemberList');
     list.textContent = '회원 목록을 불러오는 중...';
