@@ -291,7 +291,7 @@ async function loadAdminMembers() {
     table.style.borderCollapse = 'collapse';
     table.style.minWidth = '500px';
 
-    const headers = ['번호', '이름', '연락처', '등번호', '저장 상태'];
+    const headers = ['번호', '이름', '연락처', '등번호', '인증코드', '저장 상태'];
     const thead = document.createElement('thead');
     const headerRow = document.createElement('tr');
 
@@ -404,16 +404,177 @@ async function loadAdminMembers() {
                 statusCell.textContent = '저장 실패';
                 alert('회원 수정 실패: ' + error.message);
                 return;
+
+async function loadAdminMembers() {
+    const list = document.getElementById('adminMemberList');
+    list.textContent = '회원 목록을 불러오는 중...';
+
+    const { data, error } = await supabaseClient.rpc('admin_list_members');
+
+    if (error) {
+        list.textContent = '조회 실패: ' + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        list.textContent = '등록된 회원이 없습니다.';
+        return;
+    }
+
+    if (!data.some(member => Object.prototype.hasOwnProperty.call(member, 'login_code'))) {
+        list.textContent = '인증코드 조회 설정이 필요합니다. 관리자에게 문의하세요.';
+        return;
+    }
+
+    list.innerHTML = '';
+
+    const headers = ['번호', '이름', '연락처', '등번호', '개인 인증코드', '저장 상태'];
+
+    const table = document.createElement('table');
+    table.style.width = '100%';
+    table.style.minWidth = '700px';
+    table.style.borderCollapse = 'collapse';
+
+    const thead = document.createElement('thead');
+    const headerRow = document.createElement('tr');
+
+    headers.forEach(title => {
+        const th = document.createElement('th');
+        th.textContent = title;
+        th.style.padding = '10px';
+        th.style.border = '1px solid #8e6b24';
+        th.style.background = '#292929';
+        th.style.color = '#f4d27a';
+        headerRow.appendChild(th);
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement('tbody');
+
+    data.forEach((member, index) => {
+        const tr = document.createElement('tr');
+
+        const numberCell = document.createElement('td');
+        numberCell.textContent = index + 1;
+
+        const nameInput = document.createElement('input');
+        nameInput.value = member.name || '';
+
+        const phoneInput = document.createElement('input');
+        phoneInput.value = member.phone || '';
+
+        const jerseyInput = document.createElement('input');
+        jerseyInput.type = 'number';
+        jerseyInput.value = member.jersey_number ?? '';
+
+        const codeInput = document.createElement('input');
+        codeInput.type = 'text';
+        codeInput.autocomplete = 'off';
+        codeInput.value = member.login_code || '';
+
+        const inputs = [
+            nameInput,
+            phoneInput,
+            jerseyInput,
+            codeInput
+        ];
+
+        inputs.forEach(input => {
+            input.style.width = '100%';
+            input.style.minWidth = '90px';
+            input.style.boxSizing = 'border-box';
+            input.style.padding = '9px 5px';
+            input.style.background = '#202020';
+            input.style.color = '#f4d27a';
+            input.style.border = '1px solid #8e6b24';
+            input.style.borderRadius = '4px';
+        });
+
+        const cells = [numberCell];
+
+        inputs.forEach(input => {
+            const td = document.createElement('td');
+            td.style.padding = '6px';
+            td.style.border = '1px solid #555';
+            td.appendChild(input);
+            cells.push(td);
+        });
+
+        const statusCell = document.createElement('td');
+        statusCell.textContent = '수정 대기';
+        statusCell.style.padding = '6px';
+        statusCell.style.border = '1px solid #555';
+        cells.push(statusCell);
+
+        let saving = false;
+
+        async function saveMember() {
+            if (saving) return;
+
+            const name = nameInput.value.trim();
+            const phone = phoneInput.value.trim();
+            const number = jerseyInput.value.trim();
+            const code = codeInput.value.trim();
+
+            if (!name || !code) {
+                statusCell.textContent = '이름/인증코드 확인';
+                return;
+            }
+
+            const jerseyNumber =
+                number === '' ? null : Number(number);
+
+            if (
+                jerseyNumber !== null &&
+                !Number.isInteger(jerseyNumber)
+            ) {
+                statusCell.textContent = '등번호 오류';
+                return;
+            }
+
+            if (
+                name === (member.name || '') &&
+                phone === (member.phone || '') &&
+                jerseyNumber === (member.jersey_number ?? null) &&
+                code === (member.login_code || '')
+            ) {
+                statusCell.textContent = '변경 없음';
+                return;
+            }
+
+            saving = true;
+            statusCell.textContent = '저장 중...';
+
+            const { error } = await supabaseClient.rpc(
+                'admin_update_member',
+                {
+                    p_member_id: member.id,
+                    p_name: name,
+                    p_phone: phone || null,
+                    p_jersey_number: jerseyNumber,
+                    p_login_code: code
+                }
+            );
+
+            saving = false;
+
+            if (error) {
+                statusCell.textContent = '저장 실패';
+                alert('수정 실패: ' + error.message);
+                return;
             }
 
             member.name = name;
             member.phone = phone || null;
             member.jersey_number = jerseyNumber;
+            member.login_code = code;
 
             statusCell.textContent = '저장 완료 ✓';
         }
 
-        [nameInput, phoneInput, jerseyInput].forEach(input => {
+        inputs.forEach(input => {
             input.addEventListener('keydown', event => {
                 if (event.key === 'Enter') {
                     event.preventDefault();
@@ -424,13 +585,9 @@ async function loadAdminMembers() {
             input.addEventListener('blur', saveMember);
         });
 
-        tr.append(
-            numberCell,
-            nameCell,
-            phoneCell,
-            jerseyCell,
-            statusCell
-        );
+        cells.forEach(cell => {
+            tr.appendChild(cell);
+        });
 
         tbody.appendChild(tr);
     });
