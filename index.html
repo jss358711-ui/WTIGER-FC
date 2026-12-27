@@ -226,7 +226,7 @@ async function createMember() {
     if (error) throw error;
 
     message.textContent = '회원 등록 성공! 인증코드: ' + code;
-
+await loadMembers();
   } catch (error) {
     message.textContent = '등록 실패: ' + error.message;
   }
@@ -250,10 +250,54 @@ async function createMember() {
     list.innerHTML = '';
 
     data.forEach(member => {
-        const item = document.createElement('div');
-        item.className = 'match-card';
-        item.textContent = member.name + ' / ' + (member.jersey_number ?? '번호 미등록');
-        list.appendChild(item);
+        const info = document.createElement('p');
+info.textContent = member.name + ' / ' + (member.jersey_number ?? '번호 미등록');
+
+const editButton = document.createElement('button');
+editButton.textContent = '정보 수정';
+editButton.onclick = function() {
+    editMember(member);
+};
+
+item.appendChild(info);
+item.appendChild(editButton);
+list.appendChild(item);
+    }
+                 async function editMember(member) {
+    const name = prompt('회원 이름', member.name);
+    if (name === null) return;
+
+    const phone = prompt('연락처', member.phone || '');
+    if (phone === null) return;
+
+    const number = prompt('등번호', member.jersey_number ?? '');
+    if (number === null) return;
+
+    const jerseyNumber = number.trim() === '' ? null : Number(number);
+
+    if (!name.trim()) {
+        alert('이름을 입력해 주세요.');
+        return;
+    }
+
+    if (jerseyNumber !== null && !Number.isInteger(jerseyNumber)) {
+        alert('등번호는 숫자로 입력해 주세요.');
+        return;
+    }
+
+    const { error } = await supabaseClient.rpc('admin_update_member', {
+        p_member_id: member.id,
+        p_name: name.trim(),
+        p_phone: phone.trim() || null,
+        p_jersey_number: jerseyNumber
     });
+
+    if (error) {
+        alert('수정 실패: ' + error.message);
+        return;
+    }
+
+    alert('회원 정보가 수정되었습니다.');
+    await loadMembers();
     }
 </script>
