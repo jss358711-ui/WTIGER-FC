@@ -851,6 +851,7 @@ async function loadMembers() {
 }
 
 
+
 async function editMember(member) {
     const name = prompt('회원 이름', member.name);
     if (name === null) return;
@@ -861,10 +862,13 @@ async function editMember(member) {
     const number = prompt('등번호', member.jersey_number ?? '');
     if (number === null) return;
 
+    const code = prompt('개인 인증코드', member.login_code || '');
+    if (code === null) return;
+
     const jerseyNumber = number.trim() === '' ? null : Number(number);
 
-    if (!name.trim()) {
-        alert('이름을 입력해 주세요.');
+    if (!name.trim() || !code.trim()) {
+        alert('이름과 인증코드를 입력해 주세요.');
         return;
     }
 
@@ -877,7 +881,8 @@ async function editMember(member) {
         p_member_id: member.id,
         p_name: name.trim(),
         p_phone: phone.trim() || null,
-        p_jersey_number: jerseyNumber
+        p_jersey_number: jerseyNumber,
+        p_login_code: code.trim()
     });
 
     if (error) {
@@ -887,5 +892,6 @@ async function editMember(member) {
 
     alert('회원 정보가 수정되었습니다.');
     await loadMembers();
+    await loadAdminMembers();
 }
 </script>
