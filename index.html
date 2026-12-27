@@ -200,7 +200,6 @@ async function createMember() {
   const name = document.getElementById('newName').value.trim();
   const code = document.getElementById('newCode').value.trim();
   const phone = document.getElementById('newPhone').value.trim();
-  const position = document.getElementById('newPosition').value.trim();
   const number = document.getElementById('newNumber').value;
   const role = document.getElementById('newRole').value;
   const message = document.getElementById('adminMessage');
@@ -220,7 +219,6 @@ async function createMember() {
         p_login_code: code,
         p_role: role,
         p_phone: phone || null,
-        p_position: position || null,
         p_jersey_number: number ? Number(number) : null
       }
     );
@@ -253,7 +251,7 @@ async function createMember() {
     list.innerHTML = data.map(member => `
       <div class="match-card">
         <h3>${member.name}</h3>
-        <p>포지션: ${member.position || '-'}</p>
+        
         <p>등번호: ${member.jersey_number ?? '-'}</p>
         <p>연락처: ${member.phone || '-'}</p>
       </div>
