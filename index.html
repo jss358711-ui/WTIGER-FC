@@ -205,59 +205,60 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
+
 async function memberLogin() {
-  const code = document.getElementById('memberCode').value.trim();
-  const message = document.getElementById('loginMessage');
+    const code = document.getElementById('memberCode').value.trim();
+    const message = document.getElementById('loginMessage');
 
-  if (!code) {
-    message.textContent = '인증코드를 입력해주세요.';
-    return;
-  }
-
-  message.textContent = '로그인 중입니다...';
-
-  try {
-    const { data: sessionData, error: sessionError } =
-      await supabaseClient.auth.getSession();
-      
-    if (sessionError) throw sessionError;
-
-    if (!sessionData.session) {
-      const { error } =
-        await supabaseClient.auth.signInAnonymously();
-
-      if (error) throw error;
-    }
-const { data, error } = await supabaseClient.rpc(
-    'claim_member',
-    { p_login_code: code }
-);
-
-    if (error) throw error;
-
-    if (!data) {
-      throw new Error('회원 인증에 실패했습니다.');
+    if (!code) {
+        message.textContent = '인증코드를 입력해주세요.';
+        return;
     }
 
-    const { data: member, error: memberError } =
-    document.getElementById('adminMenu').style.display = 'none';
+    message.textContent = '로그인 중입니다...';
 
-const { data: adminMembers, error: adminError } =
-    await supabaseClient.rpc('admin_list_members');
+    try {
+        const { data: sessionData, error: sessionError } =
+            await supabaseClient.auth.getSession();
 
-if (adminError) {
-    alert('관리자 확인 오류: ' + adminError.message);
-} else if (adminMembers) {
-    document.getElementById('adminMenu').style.display = 'inline-block';
-    alert('관리자 권한 확인 성공!');
+        if (sessionError) throw sessionError;
+
+        if (!sessionData.session) {
+            const { error } =
+                await supabaseClient.auth.signInAnonymously();
+
+            if (error) throw error;
+        }
+
+        const { data, error } = await supabaseClient.rpc(
+            'claim_member',
+            { p_login_code: code }
+        );
+
+        if (error) throw error;
+
+        if (!data) {
+            throw new Error('회원 인증에 실패했습니다.');
+        }
+
+        document.getElementById('adminMenu').style.display = 'none';
+
+        const { data: adminMembers, error: adminError } =
+            await supabaseClient.rpc('admin_list_members');
+
+        if (adminError) {
+            alert('관리자 확인 오류: ' + adminError.message);
+        } else if (adminMembers) {
+            document.getElementById('adminMenu').style.display = 'inline-block';
+        }
+
+        showPage('home');
+
+    } catch (error) {
+        message.textContent = error.message;
+    }
 }
 
-showPage('home');
-
-  } catch (error) {
-    message.textContent = error.message;
-  }
-}
 async function createMember() {
   const name = document.getElementById('newName').value.trim();
   const code = document.getElementById('newCode').value.trim();
