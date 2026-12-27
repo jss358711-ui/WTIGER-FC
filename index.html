@@ -37,8 +37,28 @@
     <p>새로운 경기 일정을 기다리고 있습니다.</p>
   </div>
 </section>
-<section class="page" id="page-members" style="display:none">
-  <h2>팀원</h2>
+<section class="page" id="page-admin" style="display:none">
+    <h2>회원 관리</h2>
+
+    <div class="match-card">
+        <h3>신규 회원 등록</h3>
+
+        <input id="newName" placeholder="이름">
+        <input id="newCode" placeholder="로그인 코드">
+        <input id="newPhone" placeholder="연락처">
+        <input id="newPosition" placeholder="포지션">
+        <input id="newNumber" type="number" placeholder="등번호">
+
+        <select id="newRole">
+            <option value="member">일반 회원</option>
+            <option value="admin">관리자</option>
+        </select>
+
+        <button onclick="createMember()">회원 등록</button>
+
+        <p id="adminMessage"></p>
+    </div>
+</section>
 
   <div class="match-card">
     <h3>WINTIGER FC MEMBERS</h3>
@@ -159,9 +179,23 @@ const { data, error } = await supabaseClient.rpc(
       throw new Error('회원 인증에 실패했습니다.');
     }
 
-    alert('로그인 데이터: ' + JSON.stringify(data));
+    const { data: member, error: memberError } =
+    await supabaseClient
+        .from('members')
+        .select('role')
+        .eq('auth_user_id', (await supabaseClient.auth.getUser()).data.user.id)
+        .single();
 
-    showPage('home');
+if (memberError) {
+    alert('권한 확인 실패: ' + memberError.message);
+    return;
+}
+
+if (member.role === 'admin' || member.role === 'super_admin') {
+    document.getElementById('adminMenu').style.display = 'inline-block';
+}
+
+showPage('home');
 
   } catch (error) {
     message.textContent = error.message;
