@@ -180,18 +180,12 @@ const { data, error } = await supabaseClient.rpc(
     }
 
     const { data: member, error: memberError } =
-    await supabaseClient
-        .from('members')
-        .select('role')
-        .eq('auth_user_id', (await supabaseClient.auth.getUser()).data.user.id)
-        .single();
+    document.getElementById('adminMenu').style.display = 'none';
 
-if (memberError) {
-    alert('권한 확인 실패: ' + memberError.message);
-    return;
-}
+const { data: adminMembers, error: adminError } =
+    await supabaseClient.rpc('admin_list_members');
 
-if (member.role === 'admin' || member.role === 'super_admin') {
+if (!adminError && adminMembers) {
     document.getElementById('adminMenu').style.display = 'inline-block';
 }
 
