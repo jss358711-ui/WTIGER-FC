@@ -235,6 +235,33 @@ async function createMember() {
   }
     }
     async function loadMembers() {
-    // 팀원 목록 불러오는 코드
+    const list = document.getElementById('memberList');
+
+    list.textContent = '팀원 목록을 불러오는 중...';
+
+    const { data, error } = await supabaseClient.rpc('admin_list_members');
+
+    if (error) {
+        list.textContent = '팀원 목록을 불러오지 못했습니다: ' + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        list.textContent = '등록된 팀원이 없습니다.';
+        return;
+    }
+
+    list.innerHTML = '';
+
+    data.forEach(member => {
+        const item = document.createElement('div');
+        item.className = 'match-card';
+        item.textContent =
+            member.name + ' / ' +
+            (member.position || '포지션 미등록') + ' / ' +
+            (member.jersey_number ?? '번호 미등록');
+
+        list.appendChild(item);
+    });
     }
 </script>
