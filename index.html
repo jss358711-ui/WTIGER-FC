@@ -231,7 +231,8 @@ await loadMembers();
     message.textContent = '등록 실패: ' + error.message;
   }
 }
-    async function loadMembers() {
+    
+async function loadMembers() {
     const list = document.getElementById('memberList');
     list.textContent = '팀원 목록을 불러오는 중...';
 
@@ -250,20 +251,25 @@ await loadMembers();
     list.innerHTML = '';
 
     data.forEach(member => {
+        const item = document.createElement('div');
+        item.className = 'match-card';
+
         const info = document.createElement('p');
-info.textContent = member.name + ' / ' + (member.jersey_number ?? '번호 미등록');
+        info.textContent = member.name + ' / ' + (member.jersey_number ?? '번호 미등록');
 
-const editButton = document.createElement('button');
-editButton.textContent = '정보 수정';
-editButton.onclick = function() {
-    editMember(member);
-};
+        const editButton = document.createElement('button');
+        editButton.textContent = '정보 수정';
+        editButton.onclick = function() {
+            editMember(member);
+        };
 
-item.appendChild(info);
-item.appendChild(editButton);
-list.appendChild(item);
-    }
-                 async function editMember(member) {
+        item.appendChild(info);
+        item.appendChild(editButton);
+        list.appendChild(item);
+    });
+}
+
+async function editMember(member) {
     const name = prompt('회원 이름', member.name);
     if (name === null) return;
 
@@ -299,5 +305,5 @@ list.appendChild(item);
 
     alert('회원 정보가 수정되었습니다.');
     await loadMembers();
-    }
+}
 </script>
