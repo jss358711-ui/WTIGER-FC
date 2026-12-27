@@ -4,6 +4,67 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080808"><title>WINTIGER FC</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+/* WINTIGER FC 선수 유니폼 */
+.member-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    padding: 10px 0;
+}
+
+.member-card {
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.25s, border 0.25s;
+}
+
+.member-card:hover {
+    border-color: #f4d27a;
+    transform: translateY(-4px);
+}
+
+.jersey-back {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 0.8;
+    background: linear-gradient(145deg, #292929, #080808);
+    clip-path: polygon(25% 5%, 38% 0, 62% 0, 75% 5%,
+        100% 20%, 85% 42%, 75% 34%, 75% 100%,
+        25% 100%, 25% 34%, 15% 42%, 0 20%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #f4d27a;
+}
+
+.jersey-name {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.jersey-number {
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.member-card.active {
+    grid-column: 1 / -1;
+    border: 2px solid #f4d27a;
+}
+
+.member-card.active .jersey-back {
+    max-width: 280px;
+    margin: auto;
+}
+
     <style>
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080808;color:#f4d27a;font-family:Arial,'Noto Sans KR',sans-serif}.hero{width:100%;height:auto;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#080808}.hero img{display:block;width:100%;height:auto;object-fit:contain}.below{max-width:1000px;margin:auto;padding:10px 20px 70px}.below h1{margin:0 0 12px;text-align:center;letter-spacing:.18em}.nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.nav a{color:#f4d27a;text-decoration:none;border:1px solid #8e6b24;border-radius:5px;padding:12px 18px}.note{text-align:center;color:#aaa;margin-top:28px;font-size:14px}
 .nav a.active {
