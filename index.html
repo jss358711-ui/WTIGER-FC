@@ -94,83 +94,49 @@
     <p class="match-label">NEXT MATCH</p>
     <h3>등록된 경기가 없습니다.</h3>
     <p>새로운 경기 일정을 기다리고 있습니다.</p>
+
   </div>
 </section>
-</main>
-    
-<section class="page" id="page-admin" style="display:none">
-    <h2>회원 관리</h2>
 
-    <div class="match-card">
-        <h3>신규 회원 등록</h3>
-
-        <input id="newName" placeholder="이름">
-        <input id="newCode" placeholder="로그인 코드">
-        <input id="newPhone" placeholder="연락처">
-        <input id="newNumber" type="number" placeholder="등번호">
-
-        <select id="newRole">
-            <option value="member">일반 회원</option>
-            <option value="admin">관리자</option>
-        </select>
-
-        <button onclick="createMember()">회원 등록</button>
-
-        <p id="adminMessage"></p>
-    </div>
-</section>
-
+<section class="page" id="page-members" style="display:none">
   <div class="match-card">
     <h3>WINTIGER FC MEMBERS</h3>
     <p>WINTIGER FC 팀원 명단</p>
-
     <div id="memberList">
       팀원 목록을 불러오는 중...
     </div>
   </div>
 </section>
-  <section id="page-login" class="page" style="display:none;">
+
+<section id="page-login" class="page" style="display:none;">
   <div class="match-card">
     <h2>WINTIGER FC 로그인</h2>
     <p>회원 인증코드를 입력해 주세요.</p>
-
-    <input
-      id="memberCode"
-      type="text"
-      placeholder="개인 인증코드"
-      autocomplete="off"
-    >
-
-    <button onclick="memberLogin()">
-      로그인
-    </button>
-
+    <input id="memberCode" type="text" placeholder="개인 인증코드" autocomplete="off">
+    <button onclick="memberLogin()">로그인</button>
     <p id="loginMessage"></p>
   </div>
-    </section>
-    <section id="page-admin" class="page" style="display:none">
-  <h2>WINTIGER FC 회원 관리</h2>
+</section>
 
+<section id="page-admin" class="page" style="display:none">
+  <h2>WINTIGER FC 회원 관리</h2>
   <div class="match-card">
     <h3>신규 회원 등록</h3>
-
     <input id="newName" placeholder="회원 이름">
     <input id="newCode" placeholder="개인 인증코드">
     <input id="newPhone" placeholder="연락처">
-
     <input id="newNumber" type="number" placeholder="등번호">
-
     <select id="newRole">
       <option value="member">일반 회원</option>
       <option value="admin">관리자</option>
     </select>
-
     <button onclick="createMember()">회원 등록</button>
-
     <p id="adminMessage"></p>
   </div>
-    </section>
+</section>
+</main>
 <script>
+
 function showPage(page, button) {
     document.querySelectorAll('.page').forEach(function(item) {
         item.style.display = 'none';
@@ -292,10 +258,6 @@ await loadMembers();
     message.textContent = '등록 실패: ' + error.message;
   }
 }
-    
-
-async function loadMembers() {
-
 async function loadMembers() {
     const list = document.getElementById('memberList');
     list.textContent = '팀원 목록을 불러오는 중...';
