@@ -39,11 +39,16 @@
 </section>
 <section class="page" id="page-members" style="display:none">
   <h2>팀원</h2>
+
   <div class="match-card">
     <h3>WINTIGER FC MEMBERS</h3>
-    <p>팀원 명단을 확인할 수 있습니다.</p>
+    <p>WINTIGER FC 팀원 명단</p>
+
+    <div id="memberList">
+      팀원 목록을 불러오는 중...
+    </div>
   </div>
-</section>  
+</section>
 </main>
   <section id="page-login" class="page" style="display:none;">
   <div class="match-card">
@@ -98,7 +103,9 @@ function showPage(page, button) {
     if (selected) {
         selected.style.display = 'block';
     }
-
+if (page === 'members') {
+    loadMembers();
+}
     document.querySelectorAll('.nav a').forEach(function(item) {
         item.classList.remove('active');
     });
@@ -197,4 +204,37 @@ async function createMember() {
     message.textContent = '등록 실패: ' + error.message;
   }
 }
+    async function loadMembers() {
+  const list = document.getElementById('memberList');
+
+  list.textContent = '회원 목록을 불러오는 중...';
+
+  try {
+    const { data, error } = await supabaseClient.rpc(
+      'admin_list_members'
+    );
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      list.textContent = '등록된 회원이 없습니다.';
+      return;
+    }
+
+    list.innerHTML = data.map(member => `
+      <div class="match-card">
+        <h3>${member.name}</h3>
+        <p>포지션: ${member.position || '-'}</p>
+        <p>등번호: ${member.jersey_number ?? '-'}</p>
+        <p>연락처: ${member.phone || '-'}</p>
+      </div>
+    `).join('');
+
+  } catch (error) {
+    list.textContent = '회원 조회 실패: ' + error.message;
+  }
+    }
+    async function loadMembers() {
+    // 팀원 목록 불러오는 코드
+    }
 </script>
