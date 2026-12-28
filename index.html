@@ -153,17 +153,8 @@ function showPage(page, button) {
 
     if (selected) {
         selected.style.display = 'block';
-    } else if (page !== 'home') {
-        console.error('페이지를 찾을 수 없습니다: page-' + page);
-        return;
-    }
-
-    if (page === 'members') {
-        loadMembers();
-    }
-
-    if (page === 'admin') {
-        loadAdminMembers();
+    } else {
+        alert('페이지를 찾을 수 없습니다: page-' + page);
     }
 
     document.querySelectorAll('.nav a').forEach(function(item) {
@@ -172,6 +163,14 @@ function showPage(page, button) {
 
     if (button) {
         button.classList.add('active');
+    }
+
+    if (page === 'members') {
+        loadMembers();
+    }
+
+    if (page === 'admin') {
+        loadAdminMembers();
     }
 }
 
