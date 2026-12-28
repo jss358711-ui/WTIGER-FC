@@ -131,7 +131,7 @@
       <option value="admin">관리자</option>
     </select>
     <button onclick="createMember()">회원 등록</button>
-<p id="adminMessage"></p>
+⁸<p id="adminMessage"></p>
 
 <hr>
 <h3>등록된 회원 목록</h3>
@@ -145,27 +145,43 @@
 
 
 function showPage(page, button) {
-    document.querySelectorAll('.page').forEach(function(item) {
-        item.style.display = 'none';
-    });
+function showPage(page, button) {
+    try {
+        alert('A: 함수 진입');
 
-    const selected = document.getElementById('page-' + page);
+        document.querySelectorAll('.page').forEach(function(item) {
+            item.style.display = 'none';
+        });
 
-    if (selected) {
-        selected.style.display = 'block';
-    } else {
-        alert('페이지를 찾을 수 없습니다: page-' + page);
+        alert('B: 기존 화면 숨김 완료');
+
+        const selected = document.getElementById('page-' + page);
+
+        alert('C: 페이지 검색 완료');
+
+        if (selected) {
+            selected.style.display = 'block';
+        } else {
+            alert('페이지 없음: page-' + page);
+        }
+
+        alert('D: 화면 표시 완료');
+
+        document.querySelectorAll('.nav a').forEach(function(item) {
+            item.classList.remove('active');
+        });
+
+        alert('E: 메뉴 색상 초기화 완료');
+
+        if (button) {
+            button.classList.add('active');
+        }
+
+        alert('F: 함수 완료');
+
+    } catch (error) {
+        alert('오류 발생: ' + error.message);
     }
-
-    document.querySelectorAll('.nav a').forEach(function(item) {
-        item.classList.remove('active');
-    });
-
-    if (button) {
-        button.classList.add('active');
-    }
-
-    // 임시로 데이터 호출 중단
 }
 
 const SUPABASE_URL = 'https://fykayuczvxrnaswpiekl.supabase.co';
