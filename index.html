@@ -901,4 +901,11 @@ async function editMember(member) {
     await loadMembers();
     await loadAdminMembers();
 }
+window.addEventListener('error', function(e) {
+    alert(
+        '자바스크립트 오류 발생!\n' +
+        e.message + '\n' +
+        '줄 번호: ' + e.lineno
+    );
+});
 </script>
